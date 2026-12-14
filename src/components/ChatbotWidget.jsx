@@ -4,6 +4,33 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const GREETING = 'Assalamu\'alaikum! 👋 Saya asisten virtual SD Muhammadiyah Wonosari. Ada yang bisa saya bantu seputar sekolah atau SPMB?';
 
+const URL_REGEX = /(https?:\/\/[^\s]+)/g;
+
+function renderMessageText(text, isUser) {
+  const parts = text.split(URL_REGEX);
+  return parts.map((part, idx) => {
+    if (part.startsWith('http://') || part.startsWith('https://')) {
+      return (
+        <a
+          key={idx}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            color: isUser ? '#fde68a' : '#1a5d1a',
+            fontWeight: 600,
+            textDecoration: 'underline',
+            wordBreak: 'break-all',
+          }}
+        >
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 export default function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([{ role: 'assistant', text: GREETING }]);
@@ -96,7 +123,9 @@ export default function ChatbotWidget() {
             <div ref={scrollRef} style={messagesArea}>
               {messages.map((m, i) => (
                 <div key={i} style={m.role === 'user' ? bubbleRowUser : bubbleRowBot}>
-                  <div style={m.role === 'user' ? bubbleUser : bubbleBot}>{m.text}</div>
+                  <div style={m.role === 'user' ? bubbleUser : bubbleBot}>
+                    {renderMessageText(m.text, m.role === 'user')}
+                  </div>
                 </div>
               ))}
               {loading && (
@@ -126,8 +155,15 @@ export default function ChatbotWidget() {
               </button>
             </form>
             <div style={privacyNotice}>
-              Jangan bagikan NIK atau data pribadi di sini. Untuk cek status SPMB, gunakan halaman{' '}
-              <a href="/cek-status" style={privacyLink}>Cek Status</a>.
+              Jangan bagikan NIK atau data pribadi di sini. Untuk cek status Indent SPMB, kunjungi{' '}
+              <a
+                href="https://spmb.sdmuhwonosari.sch.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={privacyLink}
+              >
+                Portal Indent SPMB
+              </a>.
             </div>
           </motion.div>
         )}
@@ -270,6 +306,7 @@ const bubbleBot = {
   lineHeight: 1.5,
   boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
   whiteSpace: 'pre-wrap',
+  overflowWrap: 'anywhere',
 };
 
 const bubbleUser = {
@@ -281,6 +318,7 @@ const bubbleUser = {
   fontSize: '0.88rem',
   lineHeight: 1.5,
   whiteSpace: 'pre-wrap',
+  overflowWrap: 'anywhere',
 };
 
 const errorText = {

@@ -26,7 +26,7 @@ export default function sitemap() {
     {
       url: `${baseUrl}/ppdb`, // Menjadi https://sdmuhwonosari.sch.id/ppdb
       lastModified: new Date(),
-      changeFrequency: 'weekly', // Sering berubah infonya saat musim daftar
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
